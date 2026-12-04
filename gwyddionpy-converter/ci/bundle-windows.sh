@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Windows counterpart of bundle-linux.sh / bundle-macos.sh. Runs under an
-# MSYS2 MinGW64 shell (see build-windows-bundle.sh), NOT cmd/PowerShell.
+# MSYS2 UCRT64 shell (see build-windows-bundle.sh), NOT cmd/PowerShell.
 #
 # Inputs (all required, via environment):
 #   PREFIX            Gwyddion install prefix from build-gwyddion.sh
@@ -67,11 +67,11 @@ list_imports() {
 
 # The three places a dependency can live before bundling copies it in:
 # already bundled, Gwyddion's own install (PREFIX/bin, libtool's Windows
-# convention), or the MinGW64 toolchain. System DLLs such as kernel32 and
+# convention), or the MSYS2 toolchain. System DLLs such as kernel32 and
 # ntdll resolve under none of them, so they drop out with no name filtering.
 find_dll() {
   local name="$1" dir
-  for dir in "$BUNDLE_DIR" "$PREFIX/bin" /mingw64/bin; do
+  for dir in "$BUNDLE_DIR" "$PREFIX/bin" "$MINGW_PREFIX/bin"; do
     [ -f "$dir/$name" ] && { printf '%s\n' "$dir/$name"; return 0; }
   done
   return 1
