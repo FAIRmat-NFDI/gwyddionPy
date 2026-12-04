@@ -104,7 +104,7 @@ test-command = "python -c \"import json,subprocess;from gwyddionpy_converter imp
 [tool.cibuildwheel.windows]
 archs = ["AMD64"]
 # No before-all: cibuildwheel runs Windows commands under cmd, while the
-# Gwyddion build needs an MSYS2 MinGW64 shell. build-converter.yml runs
+# Gwyddion build needs an MSYS2 UCRT64 shell. build-converter.yml runs
 # ci/build-windows-bundle.sh as its own step first — change one, change the
 # other. setup.py's _check_bundle_present() catches an ordering mistake.
 #

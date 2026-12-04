@@ -86,7 +86,7 @@ jobs:
               'gwyddionpy-converter/MANIFEST.in',
               '.github/workflows/build-converter.yml') }}
 
-      # Windows only: the Gwyddion build needs a real MSYS2 MinGW64 shell,
+      # Windows only: the Gwyddion build needs a real MSYS2 UCRT64 shell,
       # which cibuildwheel's cmd-based hooks cannot provide. The bundle is
       # staged in its own step before cibuildwheel, and setup.py's
       # _check_bundle_present() turns an ordering mistake into a loud
@@ -98,7 +98,9 @@ jobs:
         if: runner.os == 'Windows' && steps.wheel-cache.outputs.cache-hit != 'true'
         uses: msys2/setup-msys2@v2
         with:
-          msystem: MINGW64
+          # UCRT64, not MINGW64: MSYS2 no longer builds gtk2 for mingw64
+          # (msys2/MINGW-packages#32412).
+          msystem: UCRT64
           update: false
 
       - name: Build and stage the Windows bundle

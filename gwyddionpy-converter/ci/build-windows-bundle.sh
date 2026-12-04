@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Windows: install dependencies, build Gwyddion and gwyconvert, and stage
-# the bundle into the wheel's package data. Runs in an MSYS2 MinGW64 shell.
+# the bundle into the wheel's package data. Runs in an MSYS2 UCRT64 shell.
 #
 # Unlike Linux and macOS this is not a cibuildwheel `before-all`.
 # cibuildwheel runs Windows commands under cmd, and threading a full MSYS2
@@ -10,8 +10,9 @@
 # _check_bundle_present() turns a mistake into a loud failure rather than
 # an empty wheel.
 #
-# Packages come from the MSYS2 mingw64 repository:
-# https://packages.msys2.org/
+# Packages come from the MSYS2 repository of the active shell, which sets
+# MINGW_PACKAGE_PREFIX (mingw-w64-ucrt-x86_64 under UCRT64):
+# https://www.msys2.org/docs/package-naming/
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -22,12 +23,12 @@ echo "== Installing Gwyddion build dependencies (pacman) =="
 # bundle-windows.sh uses to walk import tables. python runs the
 # format-count assertions in build-gwyddion.sh and bundle-windows.sh.
 pacman -S --noconfirm --needed \
-  mingw-w64-x86_64-toolchain \
-  mingw-w64-x86_64-gtk2 \
-  mingw-w64-x86_64-fftw \
-  mingw-w64-x86_64-libxml2 \
-  mingw-w64-x86_64-pkgconf \
-  mingw-w64-x86_64-python \
+  "${MINGW_PACKAGE_PREFIX}-toolchain" \
+  "${MINGW_PACKAGE_PREFIX}-gtk2" \
+  "${MINGW_PACKAGE_PREFIX}-fftw" \
+  "${MINGW_PACKAGE_PREFIX}-libxml2" \
+  "${MINGW_PACKAGE_PREFIX}-pkgconf" \
+  "${MINGW_PACKAGE_PREFIX}-python" \
   make gettext-devel
 
 WORK_DIR="$(mktemp -d)"
